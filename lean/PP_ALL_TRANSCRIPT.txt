@@ -1,0 +1,318 @@
+def SimpleGraph.IsDecomposition.{u_1} : {V : Type u_1} → (G : SimpleGraph V) → Finset G.Subgraph → Prop :=
+fun {V} G D => ((↑D).PairwiseDisjoint fun H => H.edgeSet) ∧ ⋃ H ∈ D, H.edgeSet = G.edgeSet
+'RefereeL5.referee_canonical_main_5_8_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeL5.referee_canonical_connected_n_ge_4_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeL5.referee_canonical_connected_not_K3_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeL5.referee_strict_raw_fin_connected_n_ge_4_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RefereeL5.referee_canonical_main_5_8_bound.{u_1} : ∀ {V : Type u_1} [inst : Fintype.{u_1} V] (G : SimpleGraph.{u_1} V),
+  @Exists.{u_1 + 1} (Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G))
+    fun (D : Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G)) =>
+    And
+      (∀ (H : @SimpleGraph.Subgraph.{u_1} V G),
+        @Membership.mem.{u_1, u_1} (@SimpleGraph.Subgraph.{u_1} V G) (Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G))
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G))
+              (@SimpleGraph.Subgraph.{u_1} V G) (@Finset.instSetLike.{u_1} (@SimpleGraph.Subgraph.{u_1} V G)))
+            D H →
+          @Exists.{u_1 + 1} V fun (u : V) =>
+            @Exists.{u_1 + 1} V fun (v : V) =>
+              @Exists.{u_1 + 1} (@SimpleGraph.Walk.{u_1} V G u v) fun (w : @SimpleGraph.Walk.{u_1} V G u v) =>
+                And (@SimpleGraph.Walk.IsPath.{u_1} V G u v w)
+                  (@Eq.{u_1 + 1} (@SimpleGraph.Subgraph.{u_1} V G) H (@SimpleGraph.Walk.toSubgraph.{u_1} V G u v w)))
+      (And (@SimpleGraph.IsDecomposition.{u_1} V G D)
+        (And
+          (∀ (H : @SimpleGraph.Subgraph.{u_1} V G),
+            @Membership.mem.{u_1, u_1} (@SimpleGraph.Subgraph.{u_1} V G)
+                (Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G))
+                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G))
+                  (@SimpleGraph.Subgraph.{u_1} V G) (@Finset.instSetLike.{u_1} (@SimpleGraph.Subgraph.{u_1} V G)))
+                D H →
+              @Set.Nonempty.{u_1} (Sym2.{u_1} V) (@SimpleGraph.Subgraph.edgeSet.{u_1} V G H))
+          (@LE.le.{0} Nat instLENat
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 16) (instOfNatNat (nat_lit 16)))
+                (@Finset.card.{u_1} (@SimpleGraph.Subgraph.{u_1} V G) D))
+              (@Finset.card.{u_1} V
+                (@Finset.filter.{u_1} V
+                  (fun (x : V) =>
+                    @Eq.{1} Nat
+                      (@HMod.hMod.{0, 0, 0} Nat Nat Nat (@instHMod.{0} Nat Nat.instMod)
+                        (@Finset.card.{u_1} V
+                          (@Finset.filter.{u_1} V (fun (y : V) => @SimpleGraph.Adj.{u_1} V G x y)
+                            (fun (a : V) => Classical.propDecidable (@SimpleGraph.Adj.{u_1} V G x a))
+                            (@Finset.univ.{u_1} V inst)))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  (fun (a : V) =>
+                    instDecidableEqNat
+                      (@HMod.hMod.{0, 0, 0} Nat Nat Nat (@instHMod.{0} Nat Nat.instMod)
+                        (@Finset.card.{u_1} V
+                          (@Finset.filter.{u_1} V (fun (y : V) => @SimpleGraph.Adj.{u_1} V G a y)
+                            (fun (a_1 : V) => Classical.propDecidable (@SimpleGraph.Adj.{u_1} V G a a_1))
+                            (@Finset.univ.{u_1} V inst)))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  (@Finset.univ.{u_1} V inst))))
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 10) (instOfNatNat (nat_lit 10)))
+                (@Finset.card.{u_1} V
+                  (@Finset.filter.{u_1} V
+                    (fun (x : V) =>
+                      @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                        (@Finset.card.{u_1} V
+                          (@Finset.filter.{u_1} V (fun (y : V) => @SimpleGraph.Adj.{u_1} V G x y)
+                            (fun (a : V) => Classical.propDecidable (@SimpleGraph.Adj.{u_1} V G x a))
+                            (@Finset.univ.{u_1} V inst))))
+                    (fun (a : V) =>
+                      Nat.decLt (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                        (@Finset.card.{u_1} V
+                          (@Finset.filter.{u_1} V (fun (y : V) => @SimpleGraph.Adj.{u_1} V G a y)
+                            (fun (a_1 : V) => Classical.propDecidable (@SimpleGraph.Adj.{u_1} V G a a_1))
+                            (@Finset.univ.{u_1} V inst))))
+                    (@Finset.univ.{u_1} V inst))))
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@Finset.card.{u_1} (Finset.{u_1} V)
+                  (@Finset.filter.{u_1} (Finset.{u_1} V)
+                    (fun (S : Finset.{u_1} V) =>
+                      And
+                        (@Eq.{1} Nat (@Finset.card.{u_1} V S)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                        (∀ (x : V),
+                          @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) S
+                              x →
+                            ∀ (y : V),
+                              Iff (@SimpleGraph.Adj.{u_1} V G x y)
+                                (And
+                                  (@Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+                                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V
+                                      (@Finset.instSetLike.{u_1} V))
+                                    S y)
+                                  (@Ne.{u_1 + 1} V y x))))
+                    (fun (a : Finset.{u_1} V) =>
+                      @instDecidableAnd
+                        (@Eq.{1} Nat (@Finset.card.{u_1} V a)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                        (∀ (x : V),
+                          @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+                              (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) a
+                              x →
+                            ∀ (y : V),
+                              Iff (@SimpleGraph.Adj.{u_1} V G x y)
+                                (And
+                                  (@Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+                                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V
+                                      (@Finset.instSetLike.{u_1} V))
+                                    a y)
+                                  (@Ne.{u_1 + 1} V y x)))
+                        (instDecidableEqNat (@Finset.card.{u_1} V a)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                        (@Fintype.decidableForallFintype.{u_1} V
+                          (fun (x : V) =>
+                            @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) a
+                                x →
+                              ∀ (y : V),
+                                Iff (@SimpleGraph.Adj.{u_1} V G x y)
+                                  (And
+                                    (@Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+                                      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V
+                                        (@Finset.instSetLike.{u_1} V))
+                                      a y)
+                                    (@Ne.{u_1 + 1} V y x)))
+                          (fun (a_1 : V) =>
+                            @forall_prop_decidable
+                              (@Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+                                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) a
+                                a_1)
+                              (fun
+                                  (a_2 :
+                                    @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+                                      (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V
+                                        (@Finset.instSetLike.{u_1} V))
+                                      a a_1) =>
+                                ∀ (y : V),
+                                  Iff (@SimpleGraph.Adj.{u_1} V G a_1 y)
+                                    (And
+                                      (@Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+                                        (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V
+                                          (@Finset.instSetLike.{u_1} V))
+                                        a y)
+                                      (@Ne.{u_1 + 1} V y a_1)))
+                              (@Finset.decidableMem.{u_1} V
+                                (fun (a b : V) => Classical.propDecidable (@Eq.{u_1 + 1} V a b)) a_1 a)
+                              fun
+                                (h :
+                                  @Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+                                    (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V
+                                      (@Finset.instSetLike.{u_1} V))
+                                    a a_1) =>
+                              (fun (a : Finset.{u_1} V) (a_2 : V) =>
+                                  @Fintype.decidableForallFintype.{u_1} V
+                                    (fun (y : V) =>
+                                      Iff (@SimpleGraph.Adj.{u_1} V G a_2 y)
+                                        (And
+                                          (@Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+                                            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V
+                                              (@Finset.instSetLike.{u_1} V))
+                                            a y)
+                                          (@Ne.{u_1 + 1} V y a_2)))
+                                    (fun (a_3 : V) =>
+                                      @instDecidableIff (@SimpleGraph.Adj.{u_1} V G a_2 a_3)
+                                        (And
+                                          (@Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+                                            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V
+                                              (@Finset.instSetLike.{u_1} V))
+                                            a a_3)
+                                          (@Ne.{u_1 + 1} V a_3 a_2))
+                                        (Classical.propDecidable (@SimpleGraph.Adj.{u_1} V G a_2 a_3))
+                                        (@instDecidableAnd
+                                          (@Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+                                            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V
+                                              (@Finset.instSetLike.{u_1} V))
+                                            a a_3)
+                                          (@Ne.{u_1 + 1} V a_3 a_2)
+                                          ((fun (a : Finset.{u_1} V) (a_4 : V) =>
+                                              @Finset.decidableMem.{u_1} V
+                                                (fun (a b : V) => Classical.propDecidable (@Eq.{u_1 + 1} V a b)) a_4 a)
+                                            a a_3)
+                                          (@instDecidableNot (@Eq.{u_1 + 1} V a_3 a_2)
+                                            (Classical.propDecidable (@Eq.{u_1 + 1} V a_3 a_2)))))
+                                    inst)
+                                a a_1)
+                          inst))
+                    (@Finset.powerset.{u_1} V (@Finset.univ.{u_1} V inst)))))))))
+@RefereeL5.referee_canonical_connected_n_ge_4_5_8.{u_1} : ∀ {V : Type u_1} [inst : Fintype.{u_1} V]
+  (G : SimpleGraph.{u_1} V) (hG : @SimpleGraph.Connected.{u_1} V G)
+  (hn :
+    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@Fintype.card.{u_1} V inst)),
+  @Exists.{u_1 + 1} (Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G))
+    fun (D : Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G)) =>
+    And
+      (∀ (H : @SimpleGraph.Subgraph.{u_1} V G),
+        @Membership.mem.{u_1, u_1} (@SimpleGraph.Subgraph.{u_1} V G) (Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G))
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G))
+              (@SimpleGraph.Subgraph.{u_1} V G) (@Finset.instSetLike.{u_1} (@SimpleGraph.Subgraph.{u_1} V G)))
+            D H →
+          @Exists.{u_1 + 1} V fun (u : V) =>
+            @Exists.{u_1 + 1} V fun (v : V) =>
+              @Exists.{u_1 + 1} (@SimpleGraph.Walk.{u_1} V G u v) fun (w : @SimpleGraph.Walk.{u_1} V G u v) =>
+                And (@SimpleGraph.Walk.IsPath.{u_1} V G u v w)
+                  (@Eq.{u_1 + 1} (@SimpleGraph.Subgraph.{u_1} V G) H (@SimpleGraph.Walk.toSubgraph.{u_1} V G u v w)))
+      (And (@SimpleGraph.IsDecomposition.{u_1} V G D)
+        (And
+          (∀ (H : @SimpleGraph.Subgraph.{u_1} V G),
+            @Membership.mem.{u_1, u_1} (@SimpleGraph.Subgraph.{u_1} V G)
+                (Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G))
+                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G))
+                  (@SimpleGraph.Subgraph.{u_1} V G) (@Finset.instSetLike.{u_1} (@SimpleGraph.Subgraph.{u_1} V G)))
+                D H →
+              @Set.Nonempty.{u_1} (Sym2.{u_1} V) (@SimpleGraph.Subgraph.edgeSet.{u_1} V G H))
+          (@LE.le.{0} Nat instLENat (@Finset.card.{u_1} (@SimpleGraph.Subgraph.{u_1} V G) D)
+            (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5))) (@Fintype.card.{u_1} V inst))
+              (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))))))
+@RefereeL5.referee_canonical_connected_not_K3_5_8.{u_1} : ∀ {V : Type u_1} [inst : Fintype.{u_1} V]
+  (G : SimpleGraph.{u_1} V) (hG : @SimpleGraph.Connected.{u_1} V G)
+  (hnotK3 :
+    Not
+      (And (@Eq.{1} Nat (@Fintype.card.{u_1} V inst) (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (∀ (u v : V), @Ne.{u_1 + 1} V u v → @SimpleGraph.Adj.{u_1} V G u v))),
+  @Exists.{u_1 + 1} (Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G))
+    fun (D : Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G)) =>
+    And
+      (∀ (H : @SimpleGraph.Subgraph.{u_1} V G),
+        @Membership.mem.{u_1, u_1} (@SimpleGraph.Subgraph.{u_1} V G) (Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G))
+            (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G))
+              (@SimpleGraph.Subgraph.{u_1} V G) (@Finset.instSetLike.{u_1} (@SimpleGraph.Subgraph.{u_1} V G)))
+            D H →
+          @Exists.{u_1 + 1} V fun (u : V) =>
+            @Exists.{u_1 + 1} V fun (v : V) =>
+              @Exists.{u_1 + 1} (@SimpleGraph.Walk.{u_1} V G u v) fun (w : @SimpleGraph.Walk.{u_1} V G u v) =>
+                And (@SimpleGraph.Walk.IsPath.{u_1} V G u v w)
+                  (@Eq.{u_1 + 1} (@SimpleGraph.Subgraph.{u_1} V G) H (@SimpleGraph.Walk.toSubgraph.{u_1} V G u v w)))
+      (And (@SimpleGraph.IsDecomposition.{u_1} V G D)
+        (And
+          (∀ (H : @SimpleGraph.Subgraph.{u_1} V G),
+            @Membership.mem.{u_1, u_1} (@SimpleGraph.Subgraph.{u_1} V G)
+                (Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G))
+                (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} (@SimpleGraph.Subgraph.{u_1} V G))
+                  (@SimpleGraph.Subgraph.{u_1} V G) (@Finset.instSetLike.{u_1} (@SimpleGraph.Subgraph.{u_1} V G)))
+                D H →
+              @Set.Nonempty.{u_1} (Sym2.{u_1} V) (@SimpleGraph.Subgraph.edgeSet.{u_1} V G H))
+          (@LE.le.{0} Nat instLENat (@Finset.card.{u_1} (@SimpleGraph.Subgraph.{u_1} V G) D)
+            (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5))) (@Fintype.card.{u_1} V inst))
+              (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))))))
+@RefereeL5.referee_strict_raw_fin_connected_n_ge_4_5_8 : ∀ {n : Nat} (G : SimpleGraph.{0} (Fin n))
+  (hG : @SimpleGraph.Connected.{0} (Fin n) G)
+  (hn : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) n),
+  @Exists.{1} (Finset.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G))
+    fun (D : Finset.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)) =>
+    And
+      (∀ (H : @SimpleGraph.Subgraph.{0} (Fin n) G),
+        @Membership.mem.{0, 0} (@SimpleGraph.Subgraph.{0} (Fin n) G) (Finset.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G))
+            (@SetLike.instMembership.{0, 0} (Finset.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G))
+              (@SimpleGraph.Subgraph.{0} (Fin n) G) (@Finset.instSetLike.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)))
+            D H →
+          @Exists.{1} (Fin n) fun (u : Fin n) =>
+            @Exists.{1} (Fin n) fun (v : Fin n) =>
+              @Exists.{1} (@SimpleGraph.Walk.{0} (Fin n) G u v) fun (w : @SimpleGraph.Walk.{0} (Fin n) G u v) =>
+                And (@SimpleGraph.Walk.IsPath.{0} (Fin n) G u v w)
+                  (@Eq.{1} (@SimpleGraph.Subgraph.{0} (Fin n) G) H (@SimpleGraph.Walk.toSubgraph.{0} (Fin n) G u v w)))
+      (And
+        (@Set.PairwiseDisjoint.{0, 0} (Set.{0} (Sym2.{0} (Fin n))) (@SimpleGraph.Subgraph.{0} (Fin n) G)
+          (@ChainCompletePartialOrder.toPartialOrder.{0} (Set.{0} (Sym2.{0} (Fin n)))
+            (@ChainCompletePartialOrder.instOfCompleteLattice.{0} (Set.{0} (Sym2.{0} (Fin n)))
+              (@CompleteBooleanAlgebra.toCompleteLattice.{0} (Set.{0} (Sym2.{0} (Fin n)))
+                (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Sym2.{0} (Fin n)))
+                  (@Set.instCompleteAtomicBooleanAlgebra.{0} (Sym2.{0} (Fin n)))))))
+          (@HeytingAlgebra.toOrderBot.{0} (Set.{0} (Sym2.{0} (Fin n)))
+            (@Order.Frame.toHeytingAlgebra.{0} (Set.{0} (Sym2.{0} (Fin n)))
+              (@CompleteDistribLattice.toFrame.{0} (Set.{0} (Sym2.{0} (Fin n)))
+                (@CompleteBooleanAlgebra.toCompleteDistribLattice.{0} (Set.{0} (Sym2.{0} (Fin n)))
+                  (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (Set.{0} (Sym2.{0} (Fin n)))
+                    (@Set.instCompleteAtomicBooleanAlgebra.{0} (Sym2.{0} (Fin n))))))))
+          (@SetLike.coe.{0, 0} (Finset.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)) (@SimpleGraph.Subgraph.{0} (Fin n) G)
+            (@Finset.instSetLike.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)) D)
+          fun (H : @SimpleGraph.Subgraph.{0} (Fin n) G) => @SimpleGraph.Subgraph.edgeSet.{0} (Fin n) G H)
+        (And
+          (@Eq.{1} (Set.{0} (Sym2.{0} (Fin n)))
+            (@Set.iUnion.{0, 1} (Sym2.{0} (Fin n)) (@SimpleGraph.Subgraph.{0} (Fin n) G)
+              fun (H : @SimpleGraph.Subgraph.{0} (Fin n) G) =>
+              @Set.iUnion.{0, 0} (Sym2.{0} (Fin n))
+                (@Membership.mem.{0, 0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                  (Finset.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G))
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G))
+                    (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                    (@Finset.instSetLike.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)))
+                  D H)
+                fun
+                  (h :
+                    @Membership.mem.{0, 0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                      (Finset.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G))
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G))
+                        (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                        (@Finset.instSetLike.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)))
+                      D H) =>
+                @SimpleGraph.Subgraph.edgeSet.{0} (Fin n) G H)
+            (@SimpleGraph.edgeSet.{0} (Fin n) G))
+          (And
+            (∀ (H : @SimpleGraph.Subgraph.{0} (Fin n) G),
+              @Membership.mem.{0, 0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                  (Finset.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G))
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G))
+                    (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                    (@Finset.instSetLike.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)))
+                  D H →
+                @Set.Nonempty.{0} (Sym2.{0} (Fin n)) (@SimpleGraph.Subgraph.edgeSet.{0} (Fin n) G H))
+            (@LE.le.{0} Nat instLENat (@Finset.card.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G) D)
+              (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5))) n)
+                (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))))))

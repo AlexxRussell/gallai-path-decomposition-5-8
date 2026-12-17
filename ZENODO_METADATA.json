@@ -1,0 +1,38 @@
+{
+  "title": "A Universal Five-Eighths Bound for Path Decompositions",
+  "creators": [
+    {
+      "name": "Russell, Alexander J. D.",
+      "given_name": "Alexander J. D.",
+      "family_name": "Russell",
+      "orcid": "0009-0005-1759-4460"
+    }
+  ],
+  "resource_type": "Publication / Preprint",
+  "version": "1.0.0",
+  "language": "English",
+  "publisher": "Zenodo",
+  "description": "We prove unconditionally, with no computational premise, that every finite simple undirected graph G satisfies 16 pn(G) <= 10n - o + 2 t_3, where pn(G) is the path number, n counts positive-degree vertices, o counts odd-degree vertices, and t_3 counts connected components isomorphic to K_3. Consequently, every connected graph of order n >= 4 satisfies pn(G) <= floor(5n/8), lowering the published universal constant 2/3 of Yan (1998) and Dean and Kouider (2000) to 5/8 and closing one quarter of the gap to Gallai's Path Decomposition Conjecture (Erdős Problem 583). The proof combines local endpoint-transport reductions and a self-contained subcubic floor-or-SET theorem (Part I), a closed-neighbourhood separated clique packing theorem (Part II), a nine-cycle packet theorem with hand-checkable link-identity tables through eight contacts and one analytic exceptional order (Part III), and single-round star deletion removing the packing and all SET corrections together with seven exact Farkas dual optimality certificates locking 5/8 and -1/16 in this framework (Part IV), while Part V separates stronger open restoration conjectures and explicit obstructions. The entire proof of the main theorem and connected corollary is also independently machine-checked end-to-end in unmodified stock Lean 4.33.1 (22 source files, 54,286 lines, zero custom axioms, zero sorry, zero native_decide, passing transitive leanchecker --fresh replay), accompanied by an optional standalone Python 3 standard-library cross-check replaying 222,842 path-decomposition witness audits. Gallai's full conjecture pn(G) <= ceil(n/2) remains open.",
+  "keywords": [
+    "path decomposition",
+    "Gallai's conjecture",
+    "Erdős Problem 583",
+    "graph decomposition",
+    "cycle packets",
+    "rainbow paths",
+    "clique packing",
+    "Lean 4",
+    "formal verification",
+    "graph theory"
+  ],
+  "licenses": [
+    {
+      "id": "CC-BY-4.0",
+      "scope": "Manuscript and explanatory text"
+    },
+    {
+      "id": "MIT",
+      "scope": "Original Lean 4 and Python verification code and companion tables"
+    }
+  ]
+}
